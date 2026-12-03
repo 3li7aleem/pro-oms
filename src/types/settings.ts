@@ -161,12 +161,12 @@ export const DEFAULT_SETTINGS: AppSettings = {
     },
   },
   theme: {
-    primaryColor: "#0f172a",
-    accentColor: "#2563eb",
-    backgroundColor: "#f8fafc",
-    sidebarColor: "#0f172a",
+    primaryColor: "#14213D",
+    accentColor: "#F59E0B",
+    backgroundColor: "#F8FAFC",
+    sidebarColor: "#0F172A",
     fontFamily: "cairo-inter",
-    borderRadius: "1rem",
+    borderRadius: "1.25rem",
     defaultMode: "light",
   },
   localization: {

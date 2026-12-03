@@ -3,18 +3,18 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --oms-primary: #0f172a;
-  --oms-accent: #2563eb;
-  --oms-bg: #f8fafc;
-  --oms-sidebar: #0f172a;
-  --oms-radius: 1rem;
+  --oms-primary: #14213D;
+  --oms-accent: #F59E0B;
+  --oms-bg: #F8FAFC;
+  --oms-sidebar: #0F172A;
+  --oms-radius: 1.25rem;
   --background: var(--oms-bg);
-  --foreground: #0f172a;
+  --foreground: #0F172A;
 }
 
 .dark {
-  --background: #0b1120;
-  --foreground: #f1f5f9;
+  --background: #0B132B;
+  --foreground: #F8FAFC;
 }
 
 @theme inline {
@@ -29,6 +29,21 @@ body {
   background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-cairo), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.glass-header {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.dark .glass-header {
+  background: rgba(11, 19, 43, 0.85);
+}
+
+.btn-press:active {
+  transform: scale(0.97);
 }
 
 /* Logical utility helpers & print styles */

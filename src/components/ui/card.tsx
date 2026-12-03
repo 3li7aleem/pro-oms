@@ -8,7 +8,7 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm",
+        "rounded-[20px] border border-slate-200/85 dark:border-white/10 bg-white dark:bg-[#111C38] shadow-[0_1px_3px_0_rgba(15,23,42,0.03),0_6px_16px_-4px_rgba(15,23,42,0.04)] transition-all",
         className
       )}
       {...props}
