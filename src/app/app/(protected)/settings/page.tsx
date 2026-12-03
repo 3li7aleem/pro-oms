@@ -83,6 +83,21 @@ export default function SettingsPage() {
     window.open(`/api/export?entity=${entity}`, "_blank");
   };
 
+  const handleImportCsv = async (entity: "products" | "customers", file: File) => {
+    const csv = await file.text();
+    const res = await fetch("/api/import", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ entity, csv }),
+    });
+    if (res.ok) {
+      const data = await res.json();
+      toast.success(`${t("common.savedSuccess")} (${data.imported})`);
+    } else {
+      toast.error(t("errors.validationError"));
+    }
+  };
+
   const handleResetDemo = async () => {
     if (!confirm("Reset database to neutral demo content?")) return;
     const res = await fetch("/api/seed-reset", { method: "POST" });
@@ -743,6 +758,79 @@ export default function SettingsPage() {
                 }
               />
             </div>
+            <div className="space-y-1 md:col-span-2">
+              <label className="text-xs font-medium">Hero Image URL</label>
+              <Input
+                value={draft.storefront.heroImage || ""}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    storefront: { ...draft.storefront, heroImage: e.target.value },
+                  })
+                }
+                placeholder="https://..."
+              />
+            </div>
+            <div className="space-y-1">
+              <label className="text-xs font-medium">Footer Text (EN)</label>
+              <Input
+                value={draft.storefront.footerText.en || ""}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    storefront: {
+                      ...draft.storefront,
+                      footerText: { ...draft.storefront.footerText, en: e.target.value },
+                    },
+                  })
+                }
+              />
+            </div>
+            <div className="space-y-1">
+              <label className="text-xs font-medium">Footer Text (AR)</label>
+              <Input
+                value={draft.storefront.footerText.ar || ""}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    storefront: {
+                      ...draft.storefront,
+                      footerText: { ...draft.storefront.footerText, ar: e.target.value },
+                    },
+                  })
+                }
+              />
+            </div>
+            <div className="space-y-1">
+              <label className="text-xs font-medium">About Us (EN)</label>
+              <Textarea
+                value={draft.storefront.aboutText.en || ""}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    storefront: {
+                      ...draft.storefront,
+                      aboutText: { ...draft.storefront.aboutText, en: e.target.value },
+                    },
+                  })
+                }
+              />
+            </div>
+            <div className="space-y-1">
+              <label className="text-xs font-medium">About Us (AR)</label>
+              <Textarea
+                value={draft.storefront.aboutText.ar || ""}
+                onChange={(e) =>
+                  setDraft({
+                    ...draft,
+                    storefront: {
+                      ...draft.storefront,
+                      aboutText: { ...draft.storefront.aboutText, ar: e.target.value },
+                    },
+                  })
+                }
+              />
+            </div>
           </div>
           <div className="flex items-center gap-6">
             <label className="flex items-center gap-2 text-sm cursor-pointer">
@@ -830,6 +918,10 @@ export default function SettingsPage() {
 
       {activeTab === "data" && (
         <Card className="p-6 space-y-5">
+          <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900 text-xs text-amber-800 dark:text-amber-300">
+            Backup Reminder: Export your Products and Customers CSVs regularly, and enable automatic backups in Supabase Dashboard.
+          </div>
+
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <Button variant="outline" onClick={() => handleExportCsv("products")}>
               <Download className="h-4 w-4" />
@@ -839,6 +931,32 @@ export default function SettingsPage() {
               <Download className="h-4 w-4" />
               Export Customers CSV
             </Button>
+
+            <label className="flex items-center justify-center gap-2 h-10 px-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-sm font-medium cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800">
+              <span>Import Products CSV</span>
+              <input
+                type="file"
+                accept=".csv,text/csv"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) handleImportCsv("products", f);
+                }}
+              />
+            </label>
+
+            <label className="flex items-center justify-center gap-2 h-10 px-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-700 text-sm font-medium cursor-pointer hover:bg-slate-50 dark:hover:bg-slate-800">
+              <span>Import Customers CSV</span>
+              <input
+                type="file"
+                accept=".csv,text/csv"
+                className="hidden"
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) handleImportCsv("customers", f);
+                }}
+              />
+            </label>
           </div>
 
           {process.env.NODE_ENV !== "production" && (

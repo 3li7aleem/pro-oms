@@ -298,9 +298,18 @@ export default function PosPage() {
                 onClick={() => addToCart(p)}
                 className="text-start rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-3 hover:border-[var(--oms-accent)] transition-all shadow-xs flex flex-col justify-between gap-2 cursor-pointer"
               >
-                <div>
+                <div className="space-y-1.5">
+                  {p.images?.[0] && (
+                    <div className="h-24 w-full rounded-xl bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                      <img
+                        src={p.images[0]}
+                        alt={pickI18n(p.name_i18n, locale)}
+                        className="h-full w-full object-cover"
+                      />
+                    </div>
+                  )}
                   <div className="text-[11px] font-mono text-slate-400">{p.sku}</div>
-                  <div className="text-sm font-semibold line-clamp-2 mt-0.5">
+                  <div className="text-sm font-semibold line-clamp-2">
                     {pickI18n(p.name_i18n, locale)}
                   </div>
                 </div>

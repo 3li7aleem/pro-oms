@@ -195,6 +195,31 @@ export default function CustomersPage() {
         }
       />
 
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <Card className="p-4">
+          <div className="text-xs text-slate-500">{t("common.all")}</div>
+          <div className="text-xl font-bold mt-1">{customers.length}</div>
+        </Card>
+        <Card className="p-4">
+          <div className="text-xs text-slate-500">{t("customers.individual")}</div>
+          <div className="text-xl font-bold mt-1">
+            {customers.filter((c) => c.type === "individual").length}
+          </div>
+        </Card>
+        <Card className="p-4">
+          <div className="text-xs text-slate-500">{t("customers.company")}</div>
+          <div className="text-xl font-bold mt-1">
+            {customers.filter((c) => c.type === "company").length}
+          </div>
+        </Card>
+        <Card className="p-4">
+          <div className="text-xs text-slate-500">{t("customers.whatsappOptIn")}</div>
+          <div className="text-xl font-bold mt-1 text-emerald-600">
+            {customers.filter((c) => c.whatsapp_opt_in).length}
+          </div>
+        </Card>
+      </div>
+
       <Card className="p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="relative w-full sm:w-80">
