@@ -36,7 +36,7 @@ export default function StorefrontHomePage() {
   return (
     <div className="space-y-14 pb-12">
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[var(--oms-primary)] to-slate-800 text-white py-16 px-4 sm:px-6">
+      <section className="bg-gradient-to-br from-[#0B132B] via-[var(--oms-primary)] to-slate-900 text-white py-16 sm:py-20 px-4 sm:px-6">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
           <div className="space-y-5">
             <h1 className="text-3xl sm:text-5xl font-bold leading-tight">

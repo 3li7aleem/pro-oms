@@ -282,7 +282,7 @@ export function AppShell({
 
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="h-16 px-4 sm:px-6 border-b border-slate-200/80 dark:border-slate-800 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md sticky top-0 z-30 flex items-center justify-between gap-3 no-print">
+        <header className="h-16 sm:h-[72px] px-4 sm:px-6 border-b border-slate-200/80 dark:border-slate-800 glass-header sticky top-0 z-30 flex items-center justify-between gap-3 no-print">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileOpen(true)}
@@ -349,10 +349,45 @@ export function AppShell({
           </div>
         </header>
 
-        <main className="flex-1 p-4 sm:p-6 max-w-[1600px] w-full mx-auto">
+        <main className="flex-1 p-4 sm:p-6 pb-24 lg:pb-6 max-w-[1600px] w-full mx-auto">
           {children}
         </main>
       </div>
+
+      {/* Mobile Bottom Navigation Bar */}
+      <nav className="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-t border-slate-200 dark:border-slate-800 px-2 py-1.5 flex items-center justify-around text-[10px] font-bold no-print">
+        {[
+          { href: "/app", labelKey: "nav.dashboard", icon: <LayoutDashboard className="h-4 w-4" />, module: "dashboard" as PermissionModule },
+          { href: "/app/pos", labelKey: "nav.pos", icon: <ShoppingCart className="h-4 w-4" />, module: "pos" as PermissionModule },
+          { href: "/app/orders", labelKey: "nav.orders", icon: <ClipboardList className="h-4 w-4" />, module: "orders" as PermissionModule },
+          { href: "/app/inventory", labelKey: "nav.inventory", icon: <Package className="h-4 w-4" />, module: "inventory" as PermissionModule },
+        ]
+          .filter((item) => hasPermission(user, item.module, "view"))
+          .map((item) => {
+            const active = item.href === "/app" ? pathname === "/app" : pathname.startsWith(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={cn(
+                  "flex flex-col items-center gap-0.5 py-1 px-2",
+                  active ? "text-[var(--oms-accent)]" : "text-slate-500"
+                )}
+              >
+                {item.icon}
+                <span className="truncate max-w-[64px]">{t(item.labelKey)}</span>
+              </Link>
+            );
+          })}
+        <button
+          type="button"
+          onClick={() => setMobileOpen(true)}
+          className="flex flex-col items-center gap-0.5 py-1 px-2 text-slate-500 cursor-pointer"
+        >
+          <Menu className="h-4 w-4" />
+          <span>{t("common.all")}</span>
+        </button>
+      </nav>
     </div>
   );
 }
